@@ -1,6 +1,6 @@
 {
   "mode": "packages",
-  "release": "2.6.1",
+  "release": "2.7.0",
   "source": "electron-fastapi",
   "project_type": "composite",
   "application": "electron-fastapi",
@@ -12,14 +12,12 @@
     "language": "python",
     "app_type": "fastapi"
   },
-  "scaffold_release": "2.6.1",
+  "scaffold_release": "2.7.0",
   "files": [
     ".gitattributes",
     ".vscode/launch.json",
     "CLAUDE.md",
     "backend/.gitignore",
-    "backend/.vscode/launch.json",
-    "backend/.vscode/tasks.json",
     "backend/main.py",
     "backend/requirements.txt",
     "backend/scripts/bundle_python.py",
@@ -28,8 +26,6 @@
     "backend/tests/app.spec.py",
     "dendra.cmd",
     "frontend/.gitignore",
-    "frontend/.vscode/launch.json",
-    "frontend/.vscode/tasks.json",
     "frontend/collection/package.json",
     "frontend/collection/src/apiBase.ts",
     "frontend/collection/src/index.ts",

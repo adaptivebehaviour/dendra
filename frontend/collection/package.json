@@ -2,7 +2,7 @@
   "name": "dendra-collection",
   "version": "1.0.0",
   "private": true,
-  "license": "MIT",
+  "license": "UNLICENSED",
   "exports": {
     "./src/*": "./src/*"
   },

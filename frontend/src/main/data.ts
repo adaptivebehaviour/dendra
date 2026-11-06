@@ -2,14 +2,14 @@ import { resolveDestinationConfig, DestinationConfigError, type DestinationConfi
 import type { Destination } from '@adaptivebehaviour/data/src/destinations/types';
 import { LOCAL_FILE_KIND, LocalFileDestination } from '@adaptivebehaviour/desktop/src/data/localFile';
 import { basename } from 'node:path';
-import { APPLICATION_TYPE } from './config';
+import { APPLICATION } from './config';
 
 /**
  * Builds the application's one data destination from its declaration (config.ts). Refuses a kind that may not be used in
- * this type of application. A new destination kind is added here, next to the process it runs in.
+ * this application. A new destination kind is added here, next to the process it runs in.
  */
 export function createDestination(config: DestinationConfig, context: { userData: string }): Destination {
-  const { kind, settings = {} } = resolveDestinationConfig(config, APPLICATION_TYPE);
+  const { kind, settings = {} } = resolveDestinationConfig(config, APPLICATION);
   switch (kind) {
     case LOCAL_FILE_KIND: {
       const fileName = settings['fileName'];

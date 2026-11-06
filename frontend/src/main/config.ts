@@ -8,15 +8,15 @@ import type { ServiceDeclaration } from '@adaptivebehaviour/desktop/src/net/inde
 /** Shown in the window title. */
 export const APP_NAME = 'dendra';
 
-/** This application's type: it decides which data destinations may be selected and which one is the default. */
-export const APPLICATION_TYPE = 'electron';
+/** This application: it decides which data destinations may be selected and which one is the default. */
+export const APPLICATION = 'electron';
 
 /**
  * Where this application's data goes: exactly one destination (a `kind` plus that kind's `settings`; never credentials).
- * It starts as the default of the application type, the user's local file system (a `data.json` file in the application's
+ * It starts as this application's default, the user's local file system (a `data.json` file in the application's
  * user-data folder). Declare another here to send the data elsewhere.
  */
-export const destination: DestinationConfig = defaultDestinationConfig(APPLICATION_TYPE);
+export const destination: DestinationConfig = defaultDestinationConfig(APPLICATION);
 
 /**
  * The external services this application may use: its network allow-list. Empty by default, so the application makes
