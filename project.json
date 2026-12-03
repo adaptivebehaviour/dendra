@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "name": "dendra",
+  "description": "dendra Electron desktop application",
+  "kind": "manifesto",
+  "lifecycle": {
+    "stage": "develop"
+  },
+  "version": "0.0.0",
+  "locations": {
+    "github": "adaptivebehaviour/dendra",
+    "drive": "projects/dendra"
+  },
+  "manifesto": {
+    "mode": "packages",
+    "release": "2.7.0",
+    "source": "electron-fastapi",
+    "project_type": "composite",
+    "application": "electron-fastapi",
+    "frontend": {
+      "language": "js",
+      "app_type": "electron"
+    },
+    "backend": {
+      "language": "python",
+      "app_type": "fastapi"
+    },
+    "scaffold_release": "2.7.0"
+  }
+}
