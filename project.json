@@ -1,10 +1,17 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "name": "dendra",
   "description": "dendra Electron desktop application",
   "kind": "manifesto",
   "lifecycle": {
-    "stage": "develop"
+    "stage": "develop",
+    "tasks": [
+      {
+        "name": "manifesto-2.11.0",
+        "type": "minor",
+        "substage": "implement"
+      }
+    ]
   },
   "version": "0.0.0",
   "locations": {
@@ -26,5 +33,6 @@
       "app_type": "fastapi"
     },
     "scaffold_release": "2.7.0"
-  }
+  },
+  "tracking": false
 }
