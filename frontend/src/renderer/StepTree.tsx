@@ -113,7 +113,7 @@ export function StepTree({ tree, onCreate, onError }: StepTreeProps) {
               key={index}
               aria-hidden="true"
               data-testid="line-vertical"
-              className="w-px justify-self-center bg-slate-400"
+              className="w-px justify-self-center bg-[var(--border-strong)]"
               style={{ gridColumn: column(line.col), gridRow: `${row(line.fromRow) + 1} / ${row(line.toRow)}` }}
             />
           ) : (
@@ -121,7 +121,7 @@ export function StepTree({ tree, onCreate, onError }: StepTreeProps) {
               key={index}
               aria-hidden="true"
               data-testid="line-horizontal"
-              className="h-px self-start bg-slate-400"
+              className="h-px self-start bg-[var(--border-strong)]"
               style={{ gridColumn: `${column(line.fromCol) + 1} / ${column(line.toCol)}`, gridRow: row(line.row), marginTop: LINE_OFFSET }}
             />
           ),
@@ -132,7 +132,7 @@ export function StepTree({ tree, onCreate, onError }: StepTreeProps) {
             <button
               type="button"
               data-testid={`step-${step.number}`}
-              className="min-h-8 rounded border border-slate-400 bg-white px-1.5 py-1 text-left text-sm leading-5 hover:bg-slate-50"
+              className="min-h-8 card-interactive rounded-[var(--radius-md)] border border-[var(--border-strong)] bg-[var(--surface-card)] px-1.5 py-1 text-left text-sm leading-5"
               onClick={(event) => onClick(event, step)}
               onDoubleClick={() => onDoubleClick(step)}
               onContextMenu={(event) => onContextMenu(event, step)}
@@ -141,18 +141,18 @@ export function StepTree({ tree, onCreate, onError }: StepTreeProps) {
                 {step.number} {step.name}
               </span>
             </button>
-            {hasFollower(tree, step) && <div aria-hidden="true" className="mx-auto w-px flex-1 bg-slate-400" />}
+            {hasFollower(tree, step) && <div aria-hidden="true" className="mx-auto w-px flex-1 bg-[var(--border-strong)]" />}
           </div>
         ))}
       </div>
 
       {menu && (
-        <div ref={floating} role="menu" data-testid="step-menu" className="fixed z-10 rounded border border-slate-300 bg-white py-1 shadow-lg" style={{ left: menu.x, top: menu.y }}>
+        <div ref={floating} role="menu" data-testid="step-menu" className="dropdown-menu-content fixed min-w-0" style={{ left: menu.x, top: menu.y }}>
           <button
             type="button"
             role="menuitem"
             data-testid={`create-${menu.kind}`}
-            className="block w-full px-3 py-1.5 text-left hover:bg-slate-100"
+            className="dropdown-menu-item w-full hover:bg-[var(--ink-100)]"
             onClick={() => {
               setMenu(undefined);
               onCreate(menu.step, menu.kind);
@@ -164,13 +164,13 @@ export function StepTree({ tree, onCreate, onError }: StepTreeProps) {
       )}
 
       {popup && (
-        <div ref={floating} data-testid="step-contents" className="fixed z-10 max-h-64 min-w-40 max-w-80 overflow-auto rounded border border-slate-300 bg-white py-1 shadow-lg" style={{ left: popup.x, top: popup.y }}>
+        <div ref={floating} data-testid="step-contents" className="dropdown-menu-content fixed max-h-64 min-w-40 max-w-80 overflow-auto" style={{ left: popup.x, top: popup.y }}>
           {popup.items.map((item) => (
-            <button key={item.name} type="button" className="block w-full truncate px-3 py-1.5 text-left hover:bg-slate-100" onClick={() => openItem(popup.step, item)}>
+            <button key={item.name} type="button" className="dropdown-menu-item block w-full truncate text-left hover:bg-[var(--ink-100)]" onClick={() => openItem(popup.step, item)}>
               {item.folder ? `${item.name}\\` : item.name}
             </button>
           ))}
-          {popup.items.length === 0 && <p className="px-3 py-1.5 text-slate-500">Empty</p>}
+          {popup.items.length === 0 && <p className="px-3 py-1.5 text-[var(--text-tertiary)]">Empty</p>}
         </div>
       )}
     </div>
