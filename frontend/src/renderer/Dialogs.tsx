@@ -2,9 +2,9 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { folderNameProblem } from '../shared/folderName';
 import type { StepEntry, StepItem } from '../shared/types';
 
-const dialogClass = 'm-auto w-80 rounded p-4 shadow-lg backdrop:bg-black/30';
-const cancelClass = 'rounded px-3 py-1.5 text-slate-600 hover:bg-slate-100';
-const submitClass = 'rounded bg-slate-900 px-3 py-1.5 text-white';
+const dialogClass = 'dialog fixed m-auto w-96 backdrop:bg-[var(--overlay-scrim)]';
+const cancelClass = 'button button-ghost button-md';
+const submitClass = 'button button-primary button-md';
 
 interface NameDialogProps {
   testId: string;
@@ -37,28 +37,32 @@ function NameDialog({ testId, label, submitLabel, onSubmit, onCancel, children }
           else onSubmit(name);
         }}
       >
-        <label className="flex flex-col gap-1">
-          {label}
-          <input
-            autoFocus
-            data-testid="name-input"
-            value={name}
-            aria-invalid={problem !== undefined}
-            aria-describedby={problem ? 'name-problem' : undefined}
-            onChange={(event) => {
-              setName(event.target.value);
-              setProblem(undefined);
-            }}
-            className="rounded border border-slate-300 px-2 py-1"
-          />
-        </label>
-        {problem && (
-          <p id="name-problem" role="alert" data-testid="name-problem" className="text-sm text-red-700">
-            {problem}
-          </p>
-        )}
+        <div className="field">
+          <label className="field-label" htmlFor="name-input">
+            {label}
+          </label>
+          <div className={problem ? 'input is-error' : 'input'}>
+            <input
+              id="name-input"
+              autoFocus
+              data-testid="name-input"
+              value={name}
+              aria-invalid={problem !== undefined}
+              aria-describedby={problem ? 'name-problem' : undefined}
+              onChange={(event) => {
+                setName(event.target.value);
+                setProblem(undefined);
+              }}
+            />
+          </div>
+          {problem && (
+            <p id="name-problem" role="alert" data-testid="name-problem" className="field-hint is-error">
+              {problem}
+            </p>
+          )}
+        </div>
         {children}
-        <div className="flex justify-end gap-2">
+        <div className="dialog-footer">
           <button type="button" className={cancelClass} onClick={onCancel}>
             Cancel
           </button>
@@ -102,7 +106,7 @@ export function StepDialog({ kind, preceding, onSubmit, onCancel }: StepDialogPr
     >
       {kind === 'sequential' && items.length > 0 && (
         <fieldset className="flex max-h-48 flex-col gap-1 overflow-auto" data-testid="copy-list">
-          <legend className="mb-1">Copy from step {preceding.number}</legend>
+          <legend className="field-label mb-1">Copy from step {preceding.number}</legend>
           {items.map((item) => (
             <label key={item.name} className="flex items-center gap-2">
               <input
@@ -130,10 +134,10 @@ export function MessageDialog({ message, onClose }: { message: string; onClose: 
   return (
     <dialog ref={dialog} onClose={onClose} data-testid="message-dialog" className={dialogClass}>
       <div className="flex flex-col gap-3">
-        <p role="alert" data-testid="message-text">
+        <p role="alert" data-testid="message-text" className="dialog-description">
           {message}
         </p>
-        <div className="flex justify-end">
+        <div className="dialog-footer">
           <button type="button" autoFocus className={submitClass} onClick={onClose}>
             OK
           </button>
