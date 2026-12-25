@@ -33,7 +33,7 @@ An application that helps researchers manage analyses by structuring the process
 - Desktop application built with Electron and a React renderer, with a local Python backend.
 - A manifesto project of the `electron-fastapi` application type: an Electron app (`frontend/`) and a FastAPI Python backend (the sidecar, `backend/`) that ship as one installable application. The backend has no routes of its own yet. It lives and dies with the application. Any external service is reached only through declared, allow-listed services in the Electron main process; none are declared.
 - The application's one data destination is the local application folder: data sent from the renderer reaches it only through the Electron main process, which stores it in a `data.json` file in the application's data folder (the folder that uninstalling never touches, see 11). Nothing is sent over the network.
-- Scaffolded from manifesto release 2.3.0. The framework is vendored in `vendor/` in each half and is never edited there: changes are made in manifesto, a new release is taken, and the project is upgraded with `update-project`.
+- Scaffolded from manifesto release 2.3.0 and updated to release 4.0.1. The framework is vendored in `vendor/` in each half and is never edited there: changes are made in manifesto, a new release is taken, and the project is upgraded with `update-project`.
 
 **Collections**
 
@@ -42,7 +42,7 @@ Composed in load order in `frontend/src/renderer/registry.ts`.
 | Collection | Package | Provides | Included |
 | ---------- | ------- | -------- | -------- |
 | `manifesto` | `@adaptivebehaviour/manifesto` | The base collection: the core object model and the default `root` and `component` factories. | Always |
-| `scenes` | `@adaptivebehaviour/scenes-records` | Scene records and the scenes library (with `@adaptivebehaviour/scenes`) for building scene-based, game-like interfaces. | Yes |
+| `game` | `@adaptivebehaviour/game` | The game components and records, with `@adaptivebehaviour/scenes`, for building scene-based, game-like interfaces. Dendra does not use it. | Yes |
 | `desktop` | `@adaptivebehaviour/desktop` | Desktop support: the IPC contract, allow-listed network services, main-process helpers and the sidecar manager. | Yes |
 | `ui` | `@adaptivebehaviour/ui` | The shared UI components, styled with Tailwind CSS. | Yes |
 | `dendra` | `dendra-collection` (in the project's `frontend/collection/` folder) | The product's own components and records. It registers no records yet. | Always, last in load order |
