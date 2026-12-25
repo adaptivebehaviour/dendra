@@ -1,4 +1,4 @@
 fastapi>=0.115
 uvicorn[standard]>=0.32
-./vendor/ab_desktop-2.11.0-py3-none-any.whl
-./vendor/ab_manifesto-2.11.0-py3-none-any.whl
+./vendor/ab_desktop-4.0.1-py3-none-any.whl
+./vendor/ab_manifesto-4.0.1-py3-none-any.whl

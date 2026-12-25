@@ -9,7 +9,7 @@
   },
   "manifesto": {
     "mode": "packages",
-    "release": "2.11.0",
+    "release": "4.0.1",
     "source": "electron-fastapi",
     "project_type": "composite",
     "application": "electron-fastapi",
@@ -21,6 +21,6 @@
       "language": "python",
       "app_type": "fastapi"
     },
-    "scaffold_release": "2.11.0"
+    "scaffold_release": "4.0.1"
   }
 }
